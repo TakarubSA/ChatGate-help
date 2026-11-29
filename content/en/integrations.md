@@ -25,4 +25,4 @@ Under **Settings → API keys**, create keys for your own systems to use the Cha
 
 ## Webhooks
 
-Bots can call your systems with the **Webhook** and **HTTP request** nodes, and workflows give you a webhook link to start them from outside. Every call in or out is listed under **Logs → API**, with sensitive data masked.
+Bots can call your systems with the **Webhook** and **HTTP request** nodes, and workflows give you a webhook link to start them from outside — see the [Webhooks API reference](/webhooks/). Every call in or out is listed under **Logs → API**, with sensitive data masked.

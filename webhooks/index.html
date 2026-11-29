@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks API — ChatGate</title>
+<meta name="description" content="Start a ChatGate workflow from your own system with one HTTPS call: send WhatsApp templates when an order, invoice or status change happens.">
+<link rel="canonical" href="https://help.chatgate.io/webhooks/">
+<link rel="icon" href="/assets/chatgate-icon.png">
+<meta property="og:title" content="ChatGate Webhooks API">
+<meta property="og:description" content="Start a ChatGate workflow from your own system with one HTTPS call.">
+<meta property="og:image" content="https://help.chatgate.io/assets/chatgate-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('cg-help-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --brand:#FF5F00;--brand-ink:#C24600;--brand-soft:#FFF1E8;
+  --bg:#F7F7F9;--panel:#FFFFFF;--panel-2:#F1F1F4;--text:#16161A;--muted:#5F6170;--border:#E4E4EA;
+  --code-bg:#14141A;--code-text:#E6E6EE;--code-key:#FF9A5C;--code-str:#8BD5A8;--code-num:#7CB8FF;--code-dim:#8A8B99;
+  --ok:#077A51;--ok-bg:#E7F6EF;--err:#C2453C;--err-bg:#FDECEA;--warn:#8A6800;--warn-bg:#FFF6DB;--info:#0B6BCB;--info-bg:#EAF3FD;
+  --get:#077A51;--get-bg:#E7F6EF;--post:#C24600;--post-bg:#FFF1E8;
+  --shadow:0 1px 2px rgba(16,16,26,.05),0 6px 24px rgba(16,16,26,.06);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --brand:#FF7A2E;--brand-ink:#FF9A5C;--brand-soft:#2A1A10;--bg:#0E0E11;--panel:#17171B;--panel-2:#212127;--text:#ECECF1;--muted:#A2A3B1;--border:#2A2A31;
+  --code-bg:#0B0B0E;--ok:#4BD199;--ok-bg:#0F2A1F;--err:#F2867D;--err-bg:#34191A;--warn:#F2C14E;--warn-bg:#2E2611;--info:#6CB2F7;--info-bg:#13243A;
+  --get:#4BD199;--get-bg:#0F2A1F;--post:#FF9A5C;--post-bg:#2A1A10;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:#FF7A2E;--brand-ink:#FF9A5C;--brand-soft:#2A1A10;--bg:#0E0E11;--panel:#17171B;--panel-2:#212127;--text:#ECECF1;--muted:#A2A3B1;--border:#2A2A31;
+  --code-bg:#0B0B0E;--ok:#4BD199;--ok-bg:#0F2A1F;--err:#F2867D;--err-bg:#34191A;--warn:#F2C14E;--warn-bg:#2E2611;--info:#6CB2F7;--info-bg:#13243A;
+  --get:#4BD199;--get-bg:#0F2A1F;--post:#FF9A5C;--post-bg:#2A1A10;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand-ink)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel-2);border:1px solid var(--border);border-radius:5px;padding:.08em .38em}
+header.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:14px;padding:0 20px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:30px;height:30px}
+.brand b{display:block;font-size:15px;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.iconbtn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:8px;height:34px;min-width:34px;padding:0 10px;cursor:pointer;font:inherit;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.iconbtn:hover{border-color:var(--brand)}
+#menu{display:none}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+aside{position:sticky;top:64px;height:calc(100vh - 64px);width:264px;flex-shrink:0;overflow-y:auto;padding:20px 14px 40px;border-inline-end:1px solid var(--border);background:var(--panel)}
+aside .group{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 10px 6px}
+aside .group:first-child{margin-top:0}
+aside a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:13.5px;border:1px solid transparent}
+aside a:hover{color:var(--text);background:var(--panel-2)}
+aside a.on{color:var(--brand-ink);background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 25%,transparent);font-weight:600}
+aside a .m{font:600 10px var(--mono);padding:1px 5px;border-radius:4px}
+main{flex:1;min-width:0;padding:36px 44px 80px}
+.wrap{max-width:860px}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+.lead{font-size:17px;color:var(--muted);margin:0 0 26px}
+section.doc{padding-top:44px}
+section.doc>h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 14px;letter-spacing:-.01em}
+section.doc>h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--brand)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-inline-start:22px}
+li{margin:4px 0}
+.baseurl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.baseurl .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.baseurl code{flex:1;font-size:14px;background:none;border:0;padding:0;color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 0}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.step>b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:4px}
+.step>b span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px}
+.step p{font-size:13.5px;color:var(--muted);margin:0}
+.callout{border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px;border:1px solid transparent}
+.callout strong{display:block;margin-bottom:2px}
+.callout.note{background:var(--info-bg);color:var(--text);border-color:color-mix(in srgb,var(--info) 25%,transparent)}
+.callout.note strong{color:var(--info)}
+.callout.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 25%,transparent)}
+.callout.warn strong{color:var(--warn)}
+.callout.tip{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 25%,transparent)}
+.callout.tip strong{color:var(--ok)}
+.callout p:last-child{margin:0}
+.endpoint{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin:18px 0}
+.endpoint>.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--panel-2)}
+.endpoint>.head code{background:none;border:0;padding:0;font-size:14.5px;font-weight:500}
+.endpoint>.body{padding:18px}
+.method{font:700 11.5px var(--mono);border-radius:6px;padding:3px 8px;letter-spacing:.03em}
+.method.post{color:var(--post);background:var(--post-bg);border:1px solid color-mix(in srgb,var(--post) 30%,transparent)}
+.method.get{color:var(--get);background:var(--get-bg);border:1px solid color-mix(in srgb,var(--get) 30%,transparent)}
+.label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.label:first-child{margin-top:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:8px 0 14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:start;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel-2);padding:9px 12px;border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.req{display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:700;color:var(--err);background:var(--err-bg);border-radius:4px;padding:0 5px;vertical-align:1px}
+.code{position:relative;background:var(--code-bg);border-radius:10px;margin:8px 0 14px;border:1px solid #23232b}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);color:var(--code-text)}
+.code pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
+.code .copy{position:absolute;top:8px;inset-inline-end:8px;font:600 11.5px var(--font);color:#C9C9D4;background:#25252e;border:1px solid #33333d;border-radius:6px;padding:4px 9px;cursor:pointer;opacity:.85}
+.code .copy:hover{opacity:1;color:#fff}
+.tok-k{color:var(--code-key)}.tok-s{color:var(--code-str)}.tok-n{color:var(--code-num)}.tok-c{color:var(--code-dim)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 -1px}
+.tabs button{font:600 12.5px var(--font);border:1px solid var(--border);border-bottom:0;background:var(--panel-2);color:var(--muted);padding:7px 12px;border-radius:8px 8px 0 0;cursor:pointer}
+.tabs button.on{background:var(--code-bg);color:#fff;border-color:#23232b}
+.tabs+.code{border-top-left-radius:0;margin-top:0}
+.tabpane[hidden]{display:none}
+.resp{border:1px solid var(--border);border-radius:10px;margin:8px 0 12px;overflow:hidden}
+.resp>.st{display:flex;align-items:center;gap:8px;padding:8px 12px;font:600 12.5px var(--mono);background:var(--panel-2);border-bottom:1px solid var(--border)}
+.resp>.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.resp>.st.ok{color:var(--ok)}.resp>.st.err{color:var(--err)}.resp>.st.warn{color:var(--warn)}
+.resp>.st span{font-family:var(--font);font-weight:500;color:var(--muted)}
+.resp .code{margin:0;border-radius:0;border:0}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.flow .n{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.flow .n b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.flow .a{color:var(--muted)}
+.example-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.example-head small{color:var(--muted)}
+footer{border-top:1px solid var(--border);margin-top:60px;padding-top:28px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer img{width:28px;height:28px}
+footer .sp{flex:1}
+.scrim{display:none}
+@media (max-width:900px){
+  #menu{display:inline-flex}
+  aside{position:fixed;top:64px;inset-inline-start:0;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}
+  body.nav-open aside{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:64px 0 0;background:rgba(0,0,0,.35);z-index:35}
+  main{padding:26px 18px 60px}
+  h1{font-size:28px}
+  .top .pill{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn" id="menu" type="button" aria-label="Menu">☰</button>
+  <a class="brand" href="/webhooks/"><img src="/assets/chatgate-mark.png" alt=""><span><b>ChatGate</b><small>Webhooks API</small></span></a>
+  <span class="spacer"></span>
+  <span class="pill">v1 · Live</span>
+  <button class="iconbtn" id="theme" type="button" aria-label="Switch theme">◐</button>
+  <a class="iconbtn" href="/en/workflows/">Help center</a>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside><nav id="nav">
+  <div class="group">Get started</div>
+  <a href="#overview">Overview</a>
+  <a href="#quickstart">Quick start</a>
+  <a href="#authentication">Authentication</a>
+  <div class="group">API reference</div>
+  <a href="#run-workflow"><span class="m method post">POST</span>/api/v1/workflows/{id}</a>
+  <div class="group">Guides</div>
+  <a href="#payload">Payload &amp; variables</a>
+  <a href="#phone">Phone number format</a>
+  <a href="#examples">Event examples</a>
+  <a href="#code">Code samples</a>
+  <a href="#runs">Run logs</a>
+  <a href="#retries">Retries &amp; timeouts</a>
+  <a href="#errors">Error reference</a>
+  <a href="#limits">Limits &amp; security</a>
+</nav></aside>
+
+<main><div class="wrap">
+
+<section id="overview">
+  <h1>Webhooks API</h1>
+  <p class="lead">Send WhatsApp messages from your own system — an ERP, a store, a CRM or a booking tool — by calling one URL when something happens. Each call starts a <b>workflow</b> you build in ChatGate, and the data you send fills its template variables.</p>
+  <div class="baseurl">
+    <span class="lbl">Base URL</span>
+    <code id="base">https://api.portal.chatgate.io</code>
+    <button class="iconbtn" type="button" data-copy="https://api.portal.chatgate.io">Copy</button>
+  </div>
+  <div class="flow" aria-label="How a call flows">
+    <div class="n"><b>Your system</b>Order created</div><span class="a">→</span>
+    <div class="n"><b>POST</b>/api/v1/workflows/{id}</div><span class="a">→</span>
+    <div class="n"><b>Workflow</b>Conditions · HTTP · Sheets</div><span class="a">→</span>
+    <div class="n"><b>WhatsApp</b>Approved template</div>
+  </div>
+  <p>There are no fixed event types. <b>You decide what an event is</b>: make one workflow per event (for example <i>Order created</i>, <i>Invoice issued</i>, <i>Shipment out for delivery</i>) and call its URL with whatever fields your system already has.</p>
+</section>
+
+<section class="doc" id="quickstart">
+  <h2>Quick start</h2>
+  <div class="steps">
+    <div class="step"><b><span>1</span>Create an API key</b><p>In the portal, <b>Settings → API keys → New key</b>. Copy it now — it is shown once.</p></div>
+    <div class="step"><b><span>2</span>Build a workflow</b><p><b>Workflow Space → New workflow.</b> Add a <b>Send WhatsApp template</b> node and use <code>{{phone_no}}</code> and other fields from your payload.</p></div>
+    <div class="step"><b><span>3</span>Publish it</b><p>Publish, and make sure it is <b>Active</b>. Open <b>Workflow info</b> to copy its endpoint and Workflow ID.</p></div>
+    <div class="step"><b><span>4</span>Call it</b><p>POST a JSON body to the endpoint with your key in the <code>Authorization</code> header.</p></div>
+  </div>
+  <div class="tabs" data-tabs="qs"><button class="on" data-tab="curl">cURL</button></div>
+  <div class="code"><pre><code>curl -X POST "https://api.portal.chatgate.io/api/v1/workflows/YOUR_WORKFLOW_ID" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone_no": "966501234567",
+    "name": "Ahmed Al-Rashid",
+    "order_id": "SO-2026-00412",
+    "total": "5780.00"
+  }'</code></pre></div>
+  <div class="callout tip"><strong>Test before you go live</strong><p>Use <b>Test run</b> in the workflow builder with the same sample body. A test run has no real effect — nothing is sent to customers.</p></div>
+</section>
+
+<section class="doc" id="authentication">
+  <h2>Authentication</h2>
+  <p>Every request needs a <b>workspace API key</b> as a Bearer token. The key decides which workspace the call runs in, so a key from one workspace cannot start another workspace's workflow.</p>
+  <div class="code"><pre><code>Authorization: Bearer YOUR_API_KEY</code></pre></div>
+  <ul>
+    <li>Create, name and revoke keys under <b>Settings → API keys</b>. ChatGate stores only a hash of the key, so it can't be shown again — if you lose it, create a new one.</li>
+    <li>Use a separate key per system (ERP, store, CRM) so you can revoke one without breaking the others.</li>
+    <li>The <code>Authorization</code>, <code>Cookie</code> and <code>X-Api-Key</code> headers are masked before a run is logged.</li>
+  </ul>
+  <div class="callout warn"><strong>Keep keys on your server</strong><p>Call the API only from your backend. Never put an API key in a website, a mobile app or anywhere a customer can see it.</p></div>
+</section>
+
+<section class="doc" id="run-workflow">
+  <h2>Run a workflow</h2>
+  <div class="endpoint">
+    <div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{workflowId}</code></div>
+    <div class="body">
+      <p>Starts one run of a published workflow. The JSON body becomes the run's variables. The call waits until the workflow has finished, then returns the run's ID.</p>
+
+      <div class="label">Path parameters</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody><tr><td><code>workflowId</code><span class="req">required</span></td><td><code>string</code></td><td>The Workflow ID shown in the builder under <b>Workflow info</b>.</td></tr></tbody>
+      </table></div>
+
+      <div class="label">Headers</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Header</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>Authorization</code><span class="req">required</span></td><td><code>Bearer YOUR_API_KEY</code></td></tr>
+          <tr><td><code>Content-Type</code><span class="req">required</span></td><td><code>application/json</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="label">Request body</div>
+      <p>Any JSON <b>object</b>, with no fixed schema. Send the fields your system already has. Nested objects and arrays are fine (see <a href="#payload">Payload &amp; variables</a>).</p>
+      <div class="code"><pre><code>{
+  "phone_no": "966501234567",
+  "name": "Ahmed Al-Rashid",
+  "order_id": "SO-2026-00412",
+  "total": "5780.00",
+  "delivery_date": "2026-12-05"
+}</code></pre></div>
+
+      <div class="label">Responses</div>
+      <div class="resp"><div class="st ok">200 <span>Run finished</span></div><div class="code"><pre><code>{
+  "status": "success",
+  "execution_id": "EXE_3F9A1C0B7D2E",
+  "workflow_id": "YOUR_WORKFLOW_ID"
+}</code></pre></div></div>
+      <div class="resp"><div class="st err">500 <span>The run stopped because of an unexpected error</span></div><div class="code"><pre><code>{
+  "status": "error",
+  "execution_id": "EXE_9B21D47E0A13",
+  "workflow_id": "YOUR_WORKFLOW_ID",
+  "message": "…"
+}</code></pre></div></div>
+      <div class="callout note"><strong>200 means the run happened — not that every step succeeded</strong><p>If a single node fails (for example a template that isn't approved yet, or an HTTP request that returns an error), the run is marked <b>Failed</b> but the call still returns <code>200</code>. Look the run up by its <code>execution_id</code> in the <a href="#runs">run log</a> to see which step failed.</p></div>
+      <p>Errors before the run starts (wrong key, unknown workflow, not published, bad body) are listed in the <a href="#errors">error reference</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="payload">
+  <h2>Payload &amp; variables</h2>
+  <p>ChatGate flattens the body into variables, joining nested keys with dots. Use any variable in a node as <code>{{name}}</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>You send</th><th>Variable</th><th>Use it as</th></tr></thead>
+    <tbody>
+      <tr><td><code>{"name": "Ahmed"}</code></td><td><code>name</code></td><td><code>{{name}}</code></td></tr>
+      <tr><td><code>{"customer": {"name": "Ahmed"}}</code></td><td><code>customer.name</code></td><td><code>{{customer.name}}</code></td></tr>
+      <tr><td><code>{"items": [{"sku": "HP-3000"}]}</code></td><td><code>items.0.sku</code></td><td><code>{{items.0.sku}}</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Flat body (recommended)</h3>
+  <div class="code"><pre><code>{
+  "phone_no": "966501234567",
+  "invoice_id": "INV-000123",
+  "amount": "5780.00"
+}</code></pre></div>
+  <h3>Nested body (also supported)</h3>
+  <div class="code"><pre><code>{
+  "customer": { "phone": "962791234567", "name": "Lina" },
+  "order": { "id": "SO-2026-00412", "total": "5780.00" }
+}</code></pre></div>
+  <p>Here the template node's phone field would be <code>{{customer.phone}}</code> and the order number <code>{{order.id}}</code>.</p>
+  <h3>Fallback values</h3>
+  <p>Add a fallback after a <code>|</code> so a message never reads “Hello ,” when a field is missing: <code>{{name|Customer}}</code>.</p>
+  <h3>New fields become attributes</h3>
+  <p>The first time a new key arrives, ChatGate adds it to the workspace's attribute list, so it shows up in the variable picker in the builder. Only the <b>name</b> is saved, not the value.</p>
+  <div class="callout note"><strong>Which field is the phone number?</strong><p>There's no required field name. Use whatever your system sends (<code>phone_no</code>, <code>mobile</code>, <code>customer.phone</code>…) and put that variable in the <b>Send WhatsApp template</b> node's phone field. The examples on this page use <code>phone_no</code>.</p></div>
+</section>
+
+<section class="doc" id="phone">
+  <h2>Phone number format</h2>
+  <p>Send the full international number as <b>digits only</b>, with the country code, without <code>+</code>, <code>00</code> or the local leading <code>0</code>. The number is used as the contact's identity, so the same customer must always be sent in the same format.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Country</th><th>Code</th><th>✓ Correct</th><th>✗ Incorrect</th></tr></thead>
+    <tbody>
+      <tr><td>Saudi Arabia</td><td>+966</td><td><code>966501234567</code></td><td><code>+966501234567</code> · <code>0501234567</code></td></tr>
+      <tr><td>Jordan</td><td>+962</td><td><code>962791234567</code></td><td><code>+962791234567</code> · <code>0791234567</code></td></tr>
+      <tr><td>Iraq</td><td>+964</td><td><code>9647801234567</code></td><td><code>+9647801234567</code> · <code>07801234567</code></td></tr>
+      <tr><td>UAE</td><td>+971</td><td><code>971501234567</code></td><td><code>00971501234567</code> · <code>0501234567</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><strong>Rule</strong><p>Drop the leading <code>0</code> from a local number, then put the country code in front. Jordan <code>079 123 4567</code> → <code>962791234567</code>.</p></div>
+</section>
+
+<section class="doc" id="examples">
+  <h2>Event examples</h2>
+  <p>Common events and a body for each. Make one workflow per event, then call its URL from the matching place in your system. Field names are only suggestions — use your own.</p>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{order_created}</code></div><div class="body">
+    <div class="example-head"><b>Order created</b><small>Confirm a new sales order</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "9647801234567",
+  "client_name": "Al-Mansouri Trading",
+  "order_id": "SO-2026-00412",
+  "total": "5780.00",
+  "items": 3,
+  "delivery_date": "2026-12-05"
+}</code></pre></div>
+    <p>Template body: <i>Hi {{1}}, we received order {{2}} for {{3}}. Expected delivery: {{4}}.</i> → parameters <code>{{client_name}}</code>, <code>{{order_id}}</code>, <code>{{total}}</code>, <code>{{delivery_date}}</code>.</p>
+  </div></div>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{order_status_changed}</code></div><div class="body">
+    <div class="example-head"><b>Order status changed</b><small>Approved, shipped, delivered…</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "9647801234567",
+  "order_id": "SO-2026-00412",
+  "status": "shipped",
+  "tracking_url": "https://track.example.com/SO-2026-00412"
+}</code></pre></div>
+    <p>Tip: add a <b>Condition</b> node on <code>{{status}}</code> and send a different template for each status from a single workflow.</p>
+  </div></div>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{invoice_issued}</code></div><div class="body">
+    <div class="example-head"><b>Invoice issued</b><small>Send the invoice with a PDF header</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "966501234567",
+  "invoice_id": "INV-000123",
+  "amount": "5780.00",
+  "due_date": "2026-12-20",
+  "pdf_url": "https://erp.example.com/invoices/INV-000123.pdf"
+}</code></pre></div>
+  </div></div>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{client_created}</code></div><div class="body">
+    <div class="example-head"><b>Client created</b><small>Welcome a new customer</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "966501234567",
+  "name": "Ahmed Al-Rashid",
+  "email": "ahmed@example.com",
+  "company": "Al-Rashid Trading Co.",
+  "customer_id": "CL-00412"
+}</code></pre></div>
+  </div></div>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{payment_reminder}</code></div><div class="body">
+    <div class="example-head"><b>Payment reminder</b><small>Run daily from your scheduler</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "962791234567",
+  "name": "Lina",
+  "invoice_id": "INV-000098",
+  "amount_due": "320.00",
+  "days_overdue": 5
+}</code></pre></div>
+  </div></div>
+
+  <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{appointment_reminder}</code></div><div class="body">
+    <div class="example-head"><b>Appointment reminder</b><small>Booking and service businesses</small></div>
+    <div class="code"><pre><code>{
+  "phone_no": "971501234567",
+  "name": "Omar",
+  "service": "Car maintenance",
+  "branch": "Dubai — Al Quoz",
+  "appointment_at": "2026-12-02 10:30"
+}</code></pre></div>
+  </div></div>
+</section>
+
+<section class="doc" id="code">
+  <h2>Code samples</h2>
+  <div class="tabs" data-tabs="lang">
+    <button class="on" data-tab="node">Node.js</button><button data-tab="python">Python</button><button data-tab="php">PHP</button><button data-tab="csharp">C#</button>
+  </div>
+  <div class="tabpane" data-pane="node"><div class="code"><pre><code>const res = await fetch(
+  `https://api.portal.chatgate.io/api/v1/workflows/${process.env.CHATGATE_WORKFLOW_ID}`,
+  {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.CHATGATE_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      phone_no: '966501234567',
+      order_id: 'SO-2026-00412',
+      total: '5780.00',
+    }),
+    signal: AbortSignal.timeout(30_000),
+  }
+);
+const data = await res.json();
+if (!res.ok) throw new Error(`ChatGate ${res.status}: ${data.message}`);
+console.log('run', data.execution_id);</code></pre></div></div>
+  <div class="tabpane" data-pane="python" hidden><div class="code"><pre><code>import os, requests
+
+res = requests.post(
+    f"https://api.portal.chatgate.io/api/v1/workflows/{os.environ['CHATGATE_WORKFLOW_ID']}",
+    headers={"Authorization": f"Bearer {os.environ['CHATGATE_API_KEY']}"},
+    json={
+        "phone_no": "966501234567",
+        "order_id": "SO-2026-00412",
+        "total": "5780.00",
+    },
+    timeout=30,
+)
+data = res.json()
+res.raise_for_status()
+print("run", data["execution_id"])</code></pre></div></div>
+  <div class="tabpane" data-pane="php" hidden><div class="code"><pre><code>&lt;?php
+$ch = curl_init('https://api.portal.chatgate.io/api/v1/workflows/' . getenv('CHATGATE_WORKFLOW_ID'));
+curl_setopt_array($ch, [
+    CURLOPT_POST           =&gt; true,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_TIMEOUT        =&gt; 30,
+    CURLOPT_HTTPHEADER     =&gt; [
+        'Authorization: Bearer ' . getenv('CHATGATE_API_KEY'),
+        'Content-Type: application/json',
+    ],
+    CURLOPT_POSTFIELDS     =&gt; json_encode([
+        'phone_no' =&gt; '966501234567',
+        'order_id' =&gt; 'SO-2026-00412',
+        'total'    =&gt; '5780.00',
+    ]),
+]);
+$data = json_decode(curl_exec($ch), true);
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);</code></pre></div></div>
+  <div class="tabpane" data-pane="csharp" hidden><div class="code"><pre><code>using System.Net.Http.Headers;
+using System.Net.Http.Json;
+
+var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+http.DefaultRequestHeaders.Authorization =
+    new AuthenticationHeaderValue("Bearer", Environment.GetEnvironmentVariable("CHATGATE_API_KEY"));
+
+var res = await http.PostAsJsonAsync(
+    $"https://api.portal.chatgate.io/api/v1/workflows/{Environment.GetEnvironmentVariable("CHATGATE_WORKFLOW_ID")}",
+    new { phone_no = "966501234567", order_id = "SO-2026-00412", total = "5780.00" });
+
+var body = await res.Content.ReadAsStringAsync();
+res.EnsureSuccessStatusCode();</code></pre></div></div>
+</section>
+
+<section class="doc" id="runs">
+  <h2>Run logs</h2>
+  <p>Every call that reaches a workflow is saved as a run. Open the workflow in <b>Workflow Space</b> and go to its <b>runs</b> to see:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>execution_id</code></td><td>The same ID returned in the response, e.g. <code>EXE_3F9A1C0B7D2E</code>.</td></tr>
+      <tr><td><code>status</code></td><td><code>SUCCESS</code> — every step worked · <code>FAILED</code> — a step failed, the call still returned 200 · <code>ERROR</code> — the run broke, the call returned 500.</td></tr>
+      <tr><td><code>httpCode</code></td><td>The status code your system received.</td></tr>
+      <tr><td><code>durationMs</code></td><td>How long the run took.</td></tr>
+      <tr><td>Request</td><td>The headers (with keys masked) and body you sent.</td></tr>
+      <tr><td>Variables</td><td>All variables at the end of the run, including values set by nodes.</td></tr>
+      <tr><td>Node trace</td><td>Each step in order with its status, time and error message.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Runs also appear under <b>Logs → API</b> as <i>API trigger</i>, next to the workspace's other API calls.</p>
+</section>
+
+<section class="doc" id="retries">
+  <h2>Retries &amp; timeouts</h2>
+  <p>ChatGate runs your call <b>once</b> and doesn't retry it. Retries are up to your system:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Response</th><th>Retry?</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>200</code></td><td>No</td><td>Done. Save the <code>execution_id</code> with your record.</td></tr>
+      <tr><td><code>401</code> <code>404</code> <code>409</code> <code>422</code></td><td>No</td><td>Fix the key, the workflow or the body first. Sending the same call again gets the same answer.</td></tr>
+      <tr><td><code>429</code></td><td>Yes</td><td>Wait at least a minute, then retry.</td></tr>
+      <tr><td><code>500</code> <code>502</code> <code>503</code> / network error</td><td>With care</td><td>Retry with growing delays (e.g. 5 s, 30 s, 2 min, at most 3 attempts).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><strong>Don't send the same message twice</strong><p>If your request times out, the run may have finished anyway and the customer may already have the message. Check the run log before you retry a timed-out call, and use a timeout of at least 30 seconds — the response only comes back once the whole workflow has finished.</p></div>
+</section>
+
+<section class="doc" id="errors">
+  <h2>Error reference</h2>
+  <p>Errors that stop a call before the run starts use the portal's standard shape. The <code>message</code> is written for people, and may be in Arabic.</p>
+  <div class="code"><pre><code>{
+  "success": false,
+  "message": "…",
+  "errors": [ { "field": "body", "message": "…" } ]
+}</code></pre></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Status</th><th>Meaning</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>401</code></td><td>The <code>Authorization</code> header is missing, empty, or the key is wrong or revoked.</td><td>Send <code>Authorization: Bearer YOUR_API_KEY</code> with an active key.</td></tr>
+      <tr><td><code>404</code></td><td>No workflow with this ID in the key's workspace.</td><td>Copy the ID again from <b>Workflow info</b>, and use a key from the same workspace.</td></tr>
+      <tr><td><code>409</code></td><td>The workflow isn't active, or it has never been published.</td><td>Publish it and set it to <b>Active</b>. Edits to a draft don't take effect until you publish again.</td></tr>
+      <tr><td><code>422</code></td><td>The body is not valid JSON, or not a JSON object (for example an array).</td><td>Send one JSON object, with <code>Content-Type: application/json</code>.</td></tr>
+      <tr><td><code>429</code></td><td>Too many calls in a short time.</td><td>Slow down and retry after a minute.</td></tr>
+      <tr><td><code>500</code></td><td>The run started and then broke. The response still has an <code>execution_id</code>.</td><td>Open the run in the log. If it keeps happening, contact support with the ID.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Step failures inside a 200 run</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Shown in the node trace</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Template not found</td><td>The template name in the node doesn't match a template in this workspace.</td></tr>
+      <tr><td>Template not approved by WhatsApp yet</td><td>Wait for Meta's approval in <b>Templates</b>, or pick an approved one.</td></tr>
+      <tr><td>Empty phone number</td><td>The variable in the phone field is missing from the body — check its name and spelling.</td></tr>
+      <tr><td>WhatsApp send failure (e.g. 131030, 131026)</td><td>See <a href="/en/troubleshooting/">Troubleshooting</a> for Meta's error codes.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="doc" id="limits">
+  <h2>Limits &amp; security</h2>
+  <ul>
+    <li><b>Rate limit:</b> 600 requests per minute. Above that, calls get <code>429</code>.</li>
+    <li><b>HTTPS only.</b> Never send keys over plain HTTP.</li>
+    <li><b>Contacts:</b> a number that isn't a contact yet is added to Contacts the first time a template is sent to it, and that counts toward your plan's contact limit.</li>
+    <li><b>Templates:</b> WhatsApp only lets businesses start a conversation with an approved template, so the workflow must use one.</li>
+    <li><b>Consent:</b> a workflow sends to the number you give it. Only call it for customers who agreed to receive WhatsApp messages from you, and skip anyone who opted out in your system.</li>
+    <li><b>Keys:</b> rotate a key by creating a new one, switching your system to it, then revoking the old one.</li>
+  </ul>
+</section>
+
+<footer>
+  <img src="/assets/chatgate-mark.png" alt="">
+  <div><b style="color:var(--text)">ChatGate Webhooks API</b><br>Built by Takarub First Technology</div>
+  <span class="sp"></span>
+  <a href="/en/workflows/">Workflow Space guide</a>
+  <a href="mailto:support@chatgate.io">Contact support</a>
+  <span>© <span id="yr">2026</span> ChatGate</span>
+</footer>
+
+</div></main>
+</div>
+
+<script>
+(function(){
+  // JSON syntax colours (keys, strings, numbers) for code blocks that hold JSON
+  document.querySelectorAll('.code pre code').forEach(function(el){
+    var t=el.textContent.trim();
+    if(t[0]!=='{'&&t[0]!=='[')return;
+    var h=el.innerHTML;
+    h=h.replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(-?\d+(?:\.\d+)?)\b|(\/\*.*?\*\/)/g,function(m,s,colon,n,c){
+      if(s)return '<span class="'+(colon?'tok-k':'tok-s')+'">'+s+'</span>'+(colon||'');
+      if(n)return '<span class="tok-n">'+n+'</span>';
+      return '<span class="tok-c">'+c+'</span>';
+    });
+    el.innerHTML=h;
+  });
+  // copy buttons on every code block
+  function copy(text,btn){
+    var done=function(){var o=btn.textContent;btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=o},1600)};
+    if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){});
+  }
+  document.querySelectorAll('.code').forEach(function(box){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';
+    b.onclick=function(){copy(box.querySelector('pre').innerText,b)};box.appendChild(b);
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copy(b.dataset.copy,b)}});
+  // language tabs
+  document.querySelectorAll('[data-tabs]').forEach(function(bar){
+    var sec=bar.parentElement;
+    bar.querySelectorAll('button').forEach(function(btn){
+      btn.onclick=function(){
+        bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn)});
+        sec.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==btn.dataset.tab});
+      };
+    });
+  });
+  // active section in the sidebar
+  var links={};document.querySelectorAll('#nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&links[e.target.id]){Object.values(links).forEach(function(a){a.classList.remove('on')});links[e.target.id].classList.add('on')}
+  })},{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});
+  // mobile menu
+  var body=document.body;
+  document.getElementById('menu').onclick=function(){body.classList.toggle('nav-open')};
+  document.getElementById('scrim').onclick=function(){body.classList.remove('nav-open')};
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){body.classList.remove('nav-open')})});
+  // theme toggle, shared with the help center
+  document.getElementById('theme').onclick=function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('cg-help-theme',r.dataset.theme)}catch(e){}
+  };
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

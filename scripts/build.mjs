@@ -162,6 +162,8 @@ async function build() {
   const started = Date.now();
   await fs.rm(dist, { recursive: true, force: true });
   await fs.cp(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true });
+  // the Webhooks API reference is one hand-written page, served at /webhooks/
+  await fs.cp(path.join(root, 'webhooks'), path.join(dist, 'webhooks'), { recursive: true });
   const urls = [];
 
   for (const lang of site.languages) {
@@ -214,6 +216,7 @@ async function build() {
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="${site.url}/${site.defaultLanguage}/">
 <script>var l=(navigator.language||'').toLowerCase().startsWith('en')?'en':'${site.defaultLanguage}';try{l=localStorage.getItem('cg-help-lang')||l}catch(e){}location.replace('/'+l+'/')</script>
 <meta http-equiv="refresh" content="0; url=/${site.defaultLanguage}/"></head><body></body></html>`);
+  urls.push('/webhooks/');
   await write(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   await write(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
   console.log(`built ${urls.length} pages in ${Date.now() - started}ms → dist/`);
@@ -222,7 +225,7 @@ async function build() {
 await build();
 if (process.argv.includes('--watch')) {
   let timer;
-  for (const dir of ['content', 'assets']) {
+  for (const dir of ['content', 'assets', 'webhooks']) {
     watch(path.join(root, dir), { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(() => build().catch(console.error), 150); });
   }
   console.log('watching content/ and assets/ …');

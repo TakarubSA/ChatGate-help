@@ -12,10 +12,12 @@ Where bots react to what a customer writes, workflows react to what happens in y
 1. **Workflow Space → New workflow.** Give it a name and a category (marketing, sales, support, ERP or custom).
 2. Add nodes on the canvas: conditions, HTTP requests, data mapping, WhatsApp templates and more.
 3. **Test run** the draft with sample data. A test run has no real external effect, so nothing is sent to customers.
-4. **Publish.** Publishing turns on the workflow's **webhook link**. Your website, store or system calls that link with the data to start a run.
+4. **Publish.** Publishing turns on the workflow's **webhook link**. Your website, store or system calls that link with the data to start a run. **Workflow info** in the builder shows the link and the Workflow ID.
+
+Each call needs a workspace API key from **Settings → API keys**. For the request format, examples and error codes, see the [Webhooks API reference](/webhooks/).
 
 > [!IMPORTANT]
-> Keep the webhook link private — anyone who has it can start the workflow.
+> Keep your API keys private and use them only from your server. Anyone who has a key can start your workspace's workflows.
 
 ## Follow the runs
 
