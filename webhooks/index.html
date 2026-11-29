@@ -137,6 +137,20 @@ footer .sp{flex:1}
   h1{font-size:28px}
   .top .pill{display:none}
 }
+.apicard{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.apirow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.apik{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px}
+.apik svg{width:12px;height:12px}
+.apirow code{flex:1;min-width:0;font-size:15px;font-weight:500;background:none;border:0;padding:0;color:var(--text);overflow-wrap:anywhere}
+.apimeta{display:grid;grid-template-columns:1.6fr 1.2fr 1fr;border-top:1px solid var(--border);background:var(--panel-2)}
+.apimeta>div{padding:10px 16px;min-width:0}
+.apimeta>div+div{border-inline-start:1px solid var(--border)}
+.apimeta span:not(.method){display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.apimeta b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500}
+.apimeta code{font-size:12.5px;background:none;border:0;padding:0;color:var(--text)}
+.apimeta .method{font-size:10px;padding:1px 5px}
+@media (max-width:520px){.apirow code{order:3;flex-basis:100%;font-size:14px}.apirow .iconbtn{margin-inline-start:auto}}
+@media (max-width:700px){.apimeta{grid-template-columns:minmax(0,1fr)}.apimeta>div+div{border-inline-start:0;border-top:1px solid var(--border)}}
 .how{margin:18px 0 18px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px 18px}
 .how-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .how-h b{font-size:14.5px}.how-h small{color:var(--muted);font-size:12.5px}
@@ -159,6 +173,8 @@ footer .sp{flex:1}
 .ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;margin:12px 0 14px}
 .ex .label{margin-top:0}
 .ex .code{margin:0}
+.ex .tabs{margin-top:0}
+.ex .tabs+.code pre{padding-top:40px}
 .wa{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--wa-wall);box-shadow:var(--shadow);font:13.6px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--wa-text)}
 .wa-top{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--wa-bar);color:#fff}
 .wa-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);flex-shrink:0}
@@ -226,10 +242,17 @@ footer .sp{flex:1}
 <section id="overview">
   <h1>Webhooks API</h1>
   <p class="lead">Send WhatsApp messages from your own system — an ERP, a store, a CRM or a booking tool — by calling one URL when something happens. Each call starts a <b>workflow</b> you build in ChatGate, and the data you send fills its template variables.</p>
-  <div class="baseurl">
-    <span class="lbl">Base URL</span>
-    <code id="base">https://api.portal.chatgate.io</code>
-    <button class="iconbtn" type="button" data-copy="https://api.portal.chatgate.io">Copy</button>
+  <div class="apicard">
+    <div class="apirow">
+      <span class="apik"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg>Base URL</span>
+      <code id="base">https://api.portal.chatgate.io</code>
+      <button class="iconbtn" type="button" data-copy="https://api.portal.chatgate.io">Copy</button>
+    </div>
+    <div class="apimeta">
+      <div><span>Endpoint</span><b><span class="method post">POST</span> <code>/api/v1/workflows/{workflowId}</code></b></div>
+      <div><span>Auth</span><b><code>Bearer YOUR_API_KEY</code></b></div>
+      <div><span>Format</span><b><code>application/json</code></b></div>
+    </div>
   </div>
   <div class="how" aria-label="How a webhook call works">
     <div class="how-h"><b>How it works</b><small>Example: a new order in your store</small></div>
@@ -255,7 +278,8 @@ footer .sp{flex:1}
     <div class="step"><b><span>3</span>Publish it</b><p>Publish, and make sure it is <b>Active</b>. Open <b>Workflow info</b> to copy its endpoint and Workflow ID.</p></div>
     <div class="step"><b><span>4</span>Call it</b><p>POST a JSON body to the endpoint with your key in the <code>Authorization</code> header.</p></div>
   </div>
-  <div class="tabs" data-tabs="qs"><button class="on" data-tab="curl">cURL</button></div>
+  <div class="ex">
+    <div><div class="tabs" data-tabs="qs"><button class="on" data-tab="curl">cURL</button></div>
   <div class="code"><pre><code>curl -X POST "https://api.portal.chatgate.io/api/v1/workflows/YOUR_WORKFLOW_ID" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -264,7 +288,16 @@ footer .sp{flex:1}
     "name": "Ahmed Al-Rashid",
     "order_id": "SO-2026-00412",
     "total": "5780.00"
-  }'</code></pre></div>
+  }'</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{name}}">Ahmed Al-Rashid</span>, thanks for your order <b><span class="wa-v" title="{{order_id}}">SO-2026-00412</span></b>. Total: <b><span class="wa-v" title="{{total}}">5780.00</span></b>.<div class="wa-f">We will message you when it ships.</div><span class="wa-t">10:42</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>View order</div></div>
+        </div>
+      </div><p class="wa-note">Sent to <code>{{phone_no}}</code> — 966501234567.</p>
+    </div>
+  </div>
   <div class="callout tip"><strong>Test before you go live</strong><p>Use <b>Test run</b> in the workflow builder with the same sample body. A test run has no real effect — nothing is sent to customers.</p></div>
 </section>
 
@@ -304,13 +337,23 @@ footer .sp{flex:1}
 
       <div class="label">Request body</div>
       <p>Any JSON <b>object</b>, with no fixed schema. Send the fields your system already has. Nested objects and arrays are fine (see <a href="#payload">Payload &amp; variables</a>).</p>
-      <div class="code"><pre><code>{
+      <div class="ex">
+    <div><div class="label">Body</div><div class="code"><pre><code>{
   "phone_no": "966501234567",
   "name": "Ahmed Al-Rashid",
   "order_id": "SO-2026-00412",
   "total": "5780.00",
   "delivery_date": "2026-12-05"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{name}}">Ahmed Al-Rashid</span>, we received order <b><span class="wa-v" title="{{order_id}}">SO-2026-00412</span></b> for <span class="wa-v" title="{{total}}">5780.00</span>. Expected delivery: <span class="wa-v" title="{{delivery_date}}">2026-12-05</span>.<div class="wa-f">Thank you for your order</div><span class="wa-t">10:42</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>View order</div></div>
+        </div>
+      </div><p class="wa-note">Hover an underlined value to see its variable.</p>
+    </div>
+  </div>
 
       <div class="label">Responses</div>
       <div class="resp"><div class="st ok">200 <span>Run finished</span></div><div class="code"><pre><code>{
@@ -342,16 +385,36 @@ footer .sp{flex:1}
     </tbody>
   </table></div>
   <h3>Flat body (recommended)</h3>
-  <div class="code"><pre><code>{
+  <div class="ex">
+    <div><div class="label">Body</div><div class="code"><pre><code>{
   "phone_no": "966501234567",
   "invoice_id": "INV-000123",
   "amount": "5780.00"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Your invoice <b><span class="wa-v" title="{{invoice_id}}">INV-000123</span></b> for <b><span class="wa-v" title="{{amount}}">5780.00</span></b> is ready.<span class="wa-t">09:15</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>Pay invoice</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <h3>Nested body (also supported)</h3>
-  <div class="code"><pre><code>{
+  <div class="ex">
+    <div><div class="label">Body</div><div class="code"><pre><code>{
   "customer": { "phone": "962791234567", "name": "Lina" },
   "order": { "id": "SO-2026-00412", "total": "5780.00" }
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{customer.name}}">Lina</span>, your order <b><span class="wa-v" title="{{order.id}}">SO-2026-00412</span></b> (<span class="wa-v" title="{{order.total}}">5780.00</span>) is confirmed.<span class="wa-t">16:20</span></div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>Thanks!</div></div>
+        </div>
+      </div><p class="wa-note">Sent to <code>{{customer.phone}}</code>.</p>
+    </div>
+  </div>
   <p>Here the template node's phone field would be <code>{{customer.phone}}</code> and the order number <code>{{order.id}}</code>.</p>
   <h3>Fallback values</h3>
   <p>Add a fallback after a <code>|</code> so a message never reads “Hello ,” when a field is missing: <code>{{name|Customer}}</code>.</p>
