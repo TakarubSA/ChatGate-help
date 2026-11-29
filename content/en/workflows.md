@@ -14,7 +14,27 @@ Where bots react to what a customer writes, workflows react to what happens in y
 3. **Test run** the draft with sample data. A test run has no real external effect, so nothing is sent to customers.
 4. **Publish.** Publishing turns on the workflow's **webhook link**. Your website, store or system calls that link with the data to start a run. **Workflow info** in the builder shows the link and the Workflow ID.
 
-Each call needs a workspace API key from **Settings → API keys**. For the request format, examples and error codes, see the [Webhooks API reference](/webhooks/).
+## Connect your store (order created)
+
+Most stores and systems only let you paste a URL for events like **order created**. Use the workflow's **webhook link** for that. It needs no key and no header.
+
+1. Publish the workflow, then open **Workflow info** and copy the **Webhook link**.
+2. In your store or system, add a webhook for the event you want (for example **order created**) and paste the link.
+3. Place a test order. The run shows in the workflow's runs with the data your store sent.
+4. Use that data in your nodes as variables, for example `{{customer.mobile}}` as the phone in **Send WhatsApp template**, or `{{order.id}}` in the message.
+
+Good to know:
+
+- The link answers right away and the workflow runs in the background, so your store never waits or times out.
+- If your store sends the same order twice within 10 minutes, it runs only once, so the customer isn't messaged twice.
+- The workflow must be **published** and **active**, or the link answers `409`.
+
+> [!IMPORTANT]
+> Treat the webhook link like a password. Anyone who has it can start this workflow.
+
+## Call it from your own code
+
+If you control the code that calls ChatGate, you can also call the workflow's endpoint with a workspace API key from **Settings → API keys**. For the request format, examples and error codes, see the [Webhooks API reference](/webhooks/).
 
 > [!IMPORTANT]
 > Keep your API keys private and use them only from your server. Anyone who has a key can start your workspace's workflows.
