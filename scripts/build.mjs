@@ -148,7 +148,8 @@ function layout({ lang, title, description, canonical, body, nav, toc = [], curr
 function navHtml(lang, pages, current) {
   return site.sections.map((s) => {
     const items = pages.filter((p) => p.section.id === s.id)
-      .map((p) => `<li><a href="/${lang}/${p.slug}/"${p.slug === current ? ' aria-current="page"' : ''}>${esc(p.title)}</a></li>`).join('');
+      .map((p) => `<li><a href="/${lang}/${p.slug}/"${p.slug === current ? ' aria-current="page"' : ''}>${esc(p.title)}</a></li>`).join('')
+      + (s.links ?? []).map((l) => `<li><a href="${l.href}">${esc(l.title[lang])}</a></li>`).join('');
     return `<div class="nav-group"><p>${esc(s.title[lang])}</p><ul>${items}</ul></div>`;
   }).join('');
 }
@@ -193,10 +194,15 @@ async function build() {
       }
     }
 
+    // extra links (e.g. the Webhooks API reference) are searchable too
+    for (const s of site.sections) for (const l of s.links ?? []) {
+      index.push({ t: l.title[lang], s: s.title[lang], u: l.href, x: `webhook webhooks api ${l.description?.[lang] ?? ''}` });
+    }
+
     // home: one card per section
     const cards = site.sections.map((s) => {
       const list = pages.filter((p) => p.section.id === s.id);
-      return `<section class="card"><h2>${esc(s.title[lang])}</h2><ul>${list.map((p) => `<li><a href="/${lang}/${p.slug}/"><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join('')}</ul></section>`;
+      return `<section class="card"><h2>${esc(s.title[lang])}</h2><ul>${list.map((p) => `<li><a href="/${lang}/${p.slug}/"><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join('')}${(s.links ?? []).map((l) => `<li><a href="${l.href}"><b>${esc(l.title[lang])}</b><span>${esc(l.description?.[lang] ?? '')}</span></a></li>`).join('')}</ul></section>`;
     }).join('');
     const home = `<section class="hero"><h1>${ui.heroTitle}</h1><p>${ui.heroBody}</p><button class="hero-search" type="button">${ui.search}</button></section><div class="cards">${cards}</div>`;
     await write(path.join(dist, lang, 'index.html'), layout({ lang, title: ui.name, description: ui.heroBody, canonical: `/${lang}/`, body: home, nav: navHtml(lang, pages, '') }));
