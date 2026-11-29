@@ -137,9 +137,62 @@ footer .sp{flex:1}
   h1{font-size:28px}
   .top .pill{display:none}
 }
+.how{margin:18px 0 18px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px 18px}
+.how-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.how-h b{font-size:14.5px}.how-h small{color:var(--muted);font-size:12.5px}
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.how-steps li{position:relative;margin:0;padding:0}
+.how-steps li:not(:last-child)::after{content:"";position:absolute;top:17px;inset-inline-start:46px;inset-inline-end:-18px;height:2px;background:linear-gradient(90deg,var(--brand) 0 55%,transparent 55%) 0 0/8px 2px repeat-x;opacity:.55}
+.how-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);margin-bottom:10px;position:relative;z-index:1}
+.how-ic svg{width:19px;height:19px}
+.how-ic.wa-c{background:color-mix(in srgb,#25D366 14%,var(--panel));color:#1DA851;border-color:color-mix(in srgb,#25D366 35%,transparent)}
+.how-steps em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.how-steps b{display:block;font-size:14px;margin:2px 0 4px}
+.how-steps p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.how-steps .method{font-size:10px;padding:1px 5px}
+@media (max-width:900px){.how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.how-steps li:nth-child(2)::after{display:none}}
+@media (max-width:520px){.how-steps{grid-template-columns:minmax(0,1fr);gap:16px}.how-steps li{padding-inline-start:50px}.how-ic{position:absolute;inset-inline-start:0;top:0}.how-steps li:not(:last-child)::after,.how-steps li:nth-child(2)::after{display:block;top:42px;bottom:-14px;inset-inline-start:17px;inset-inline-end:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--brand) 0 55%,transparent 55%) 0 0/2px 8px repeat-y}}
+/* WhatsApp message previews (event examples) */
+:root{--wa-wall:#EFEAE2;--wa-dot:rgba(17,27,33,.06);--wa-bar:#008069;--wa-bubble:#FFFFFF;--wa-text:#111B21;--wa-meta:#667781;--wa-link:#027EB5;--wa-line:#E9EDEF;--wa-chip:#FFFFFF;--wa-doc:#F0F2F5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wa-wall:#0B141A;--wa-dot:rgba(255,255,255,.035);--wa-bar:#202C33;--wa-bubble:#202C33;--wa-text:#E9EDEF;--wa-meta:#8696A0;--wa-link:#53BDEB;--wa-line:#2A3942;--wa-chip:#182229;--wa-doc:#1A262D}}
+:root[data-theme="dark"]{--wa-wall:#0B141A;--wa-dot:rgba(255,255,255,.035);--wa-bar:#202C33;--wa-bubble:#202C33;--wa-text:#E9EDEF;--wa-meta:#8696A0;--wa-link:#53BDEB;--wa-line:#2A3942;--wa-chip:#182229;--wa-doc:#1A262D}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;margin:12px 0 14px}
+.ex .label{margin-top:0}
+.ex .code{margin:0}
+.wa{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--wa-wall);box-shadow:var(--shadow);font:13.6px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--wa-text)}
+.wa-top{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--wa-bar);color:#fff}
+.wa-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);flex-shrink:0}
+.wa-av svg{width:18px;height:18px}
+.wa-top b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2}
+.wa-top b svg{width:14px;height:14px}
+.wa-top small{display:block;font-size:11.5px;opacity:.8}
+.wa-chat{padding:12px 12px 16px 18px;background-image:radial-gradient(var(--wa-dot) 1px,transparent 1.3px);background-size:16px 16px}
+.wa-day{display:table;margin:0 auto 10px;font-size:11px;padding:3px 9px;border-radius:7px;background:var(--wa-chip);color:var(--wa-meta);box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-msg{position:relative;max-width:100%;background:var(--wa-bubble);border-radius:0 8px 8px 8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-msg::before{content:"";position:absolute;top:0;left:-7px;width:8px;height:13px;background:var(--wa-bubble);clip-path:polygon(0 0,100% 0,100% 100%)}
+.wa-in{padding:6px 8px 7px 9px;overflow-wrap:anywhere}
+.wa-h{font-weight:700;margin-bottom:2px}
+.wa-doc{display:flex;align-items:center;gap:10px;margin:3px 3px 0;padding:9px 10px;border-radius:6px;background:var(--wa-doc)}
+.wa-doc i{display:grid;place-items:center;width:30px;height:36px;border-radius:4px;background:#E5252A;color:#fff;font:700 9px/1 var(--font);font-style:normal}
+.wa-doc b{display:block;font-size:13px;font-weight:500}
+.wa-doc small{color:var(--wa-meta);font-size:11.5px}
+.wa-f{font-size:12px;color:var(--wa-meta);margin-top:3px}
+.wa-t{float:right;font-size:11px;color:var(--wa-meta);margin:7px 0 -5px 12px}
+.wa-v{border-bottom:1.5px dotted color-mix(in srgb,var(--brand) 70%,transparent);cursor:help}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-top:1px solid var(--wa-line);color:var(--wa-link);font-size:13.5px;font-weight:500}
+.wa-btn svg{width:15px;height:15px;flex-shrink:0}
+.wa-note{font-size:12px;color:var(--muted);margin:8px 2px 0}
+@media (max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}.ex>div:last-child{max-width:360px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa-i-link" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="wa-i-reply" viewBox="0 0 24 24"><path fill="currentColor" d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11Z"/></symbol>
+<symbol id="wa-i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></symbol>
+<symbol id="wa-i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="wa-i-shop" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16l1 5a3 3 0 0 1-2 2.83V20H5v-8.17A3 3 0 0 1 3 9l1-5Zm3 9v5h4v-5H7Zm6 0v5h4v-5h-4Z"/></symbol>
+</svg>
 <header class="top">
   <button class="iconbtn" id="menu" type="button" aria-label="Menu">☰</button>
   <a class="brand" href="/webhooks/"><img src="/assets/chatgate-mark.png" alt=""><span><b>ChatGate</b><small>Webhooks API</small></span></a>
@@ -178,11 +231,18 @@ footer .sp{flex:1}
     <code id="base">https://api.portal.chatgate.io</code>
     <button class="iconbtn" type="button" data-copy="https://api.portal.chatgate.io">Copy</button>
   </div>
-  <div class="flow" aria-label="How a call flows">
-    <div class="n"><b>Your system</b>Order created</div><span class="a">→</span>
-    <div class="n"><b>POST</b>/api/v1/workflows/{id}</div><span class="a">→</span>
-    <div class="n"><b>Workflow</b>Conditions · HTTP · Sheets</div><span class="a">→</span>
-    <div class="n"><b>WhatsApp</b>Approved template</div>
+  <div class="how" aria-label="How a webhook call works">
+    <div class="how-h"><b>How it works</b><small>Example: a new order in your store</small></div>
+    <ol class="how-steps">
+      <li><span class="how-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16l1 5a3 3 0 0 1-2 2.83V20H5v-8.17A3 3 0 0 1 3 9l1-5Zm3 9v5h4v-5H7Zm6 0v5h4v-5h-4Z"/></svg></span>
+        <em>1 · Your system</em><b>Something happens</b><p>Order <code>SO-2026-00412</code> is created in your store, ERP or CRM.</p></li>
+      <li><span class="how-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8.7 15.9 4.8 12l3.9-3.9L7.3 6.7 2 12l5.3 5.3 1.4-1.4Zm6.6 0 3.9-3.9-3.9-3.9 1.4-1.4L22 12l-5.3 5.3-1.4-1.4Z"/></svg></span>
+        <em>2 · One HTTPS call</em><b>You call the webhook</b><p><span class="method post">POST</span> <code>/api/v1/workflows/{id}</code> with the phone number and order fields.</p></li>
+      <li><span class="how-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3a3 3 0 0 1 1 5.83V11h10V8.83a3 3 0 1 1 2 0V13H13v2.17a3 3 0 1 1-2 0V13H5V8.83A3 3 0 0 1 6 3Z"/></svg></span>
+        <em>3 · ChatGate</em><b>Your workflow runs</b><p>Optional steps: conditions, HTTP requests, Google Sheets.</p></li>
+      <li><span class="how-ic wa-c"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1Z"/></svg></span>
+        <em>4 · Your customer</em><b>WhatsApp arrives</b><p>Your approved template, filled with the data you sent.</p></li>
+    </ol>
   </div>
   <p>There are no fixed event types. <b>You decide what an event is</b>: make one workflow per event (for example <i>Order created</i>, <i>Invoice issued</i>, <i>Shipment out for delivery</i>) and call its URL with whatever fields your system already has.</p>
 </section>
@@ -317,74 +377,134 @@ footer .sp{flex:1}
 
 <section class="doc" id="examples">
   <h2>Event examples</h2>
-  <p>Common events and a body for each. Make one workflow per event, then call its URL from the matching place in your system. Field names are only suggestions — use your own.</p>
+  <p>Common events and a body for each. Make one workflow per event, then call its URL from the matching place in your system. Field names are only suggestions — use your own. Each one shows the request body next to the WhatsApp message your customer receives; hover an underlined value to see the variable it comes from.</p>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{order_created}</code></div><div class="body">
     <div class="example-head"><b>Order created</b><small>Confirm a new sales order</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "9647801234567",
   "client_name": "Al-Mansouri Trading",
   "order_id": "SO-2026-00412",
   "total": "5780.00",
   "items": 3,
   "delivery_date": "2026-12-05"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{client_name}}">Al-Mansouri Trading</span>, we received order <b><span class="wa-v" title="{{order_id}}">SO-2026-00412</span></b> for <span class="wa-v" title="{{total}}">5780.00</span>. Expected delivery: <span class="wa-v" title="{{delivery_date}}">2026-12-05</span>.<div class="wa-f">Thank you for your order</div><span class="wa-t">10:42</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>View order</div></div>
+        </div>
+      </div>
+    </div>
+    </div>
     <p>Template body: <i>Hi {{1}}, we received order {{2}} for {{3}}. Expected delivery: {{4}}.</i> → parameters <code>{{client_name}}</code>, <code>{{order_id}}</code>, <code>{{total}}</code>, <code>{{delivery_date}}</code>.</p>
   </div></div>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{order_status_changed}</code></div><div class="body">
     <div class="example-head"><b>Order status changed</b><small>Approved, shipped, delivered…</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "9647801234567",
   "order_id": "SO-2026-00412",
   "status": "shipped",
   "tracking_url": "https://track.example.com/SO-2026-00412"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in wa-h" style="padding-bottom:0">Your order is on its way 🚚</div><div class="wa-in">Good news! Order <b><span class="wa-v" title="{{order_id}}">SO-2026-00412</span></b> is now <b><span class="wa-v" title="{{status}}">shipped</span></b> and on its way to you.<span class="wa-t">14:05</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>Track shipment</div></div>
+        </div>
+      </div><p class="wa-note">The button opens <code>{{tracking_url}}</code>.</p>
+    </div>
+    </div>
     <p>Tip: add a <b>Condition</b> node on <code>{{status}}</code> and send a different template for each status from a single workflow.</p>
   </div></div>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{invoice_issued}</code></div><div class="body">
     <div class="example-head"><b>Invoice issued</b><small>Send the invoice with a PDF header</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "966501234567",
   "invoice_id": "INV-000123",
   "amount": "5780.00",
   "due_date": "2026-12-20",
   "pdf_url": "https://erp.example.com/invoices/INV-000123.pdf"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-doc"><i>PDF</i><div><b><span class="wa-v" title="{{pdf_url}}">INV-000123.pdf</span></b><small>PDF · 1 page</small></div></div><div class="wa-in">Your invoice <b><span class="wa-v" title="{{invoice_id}}">INV-000123</span></b> for <span class="wa-v" title="{{amount}}">5780.00</span> is ready. Please pay by <span class="wa-v" title="{{due_date}}">2026-12-20</span>.<div class="wa-f">Questions? Just reply to this message.</div><span class="wa-t">09:15</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>Pay invoice</div></div>
+        </div>
+      </div><p class="wa-note">Document header filled from <code>{{pdf_url}}</code>.</p>
+    </div>
+    </div>
   </div></div>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{client_created}</code></div><div class="body">
     <div class="example-head"><b>Client created</b><small>Welcome a new customer</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "966501234567",
   "name": "Ahmed Al-Rashid",
   "email": "ahmed@example.com",
   "company": "Al-Rashid Trading Co.",
   "customer_id": "CL-00412"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Welcome <span class="wa-v" title="{{name}}">Ahmed Al-Rashid</span> 👋<br>Your account for <span class="wa-v" title="{{company}}">Al-Rashid Trading Co.</span> is ready. Your customer ID is <b><span class="wa-v" title="{{customer_id}}">CL-00412</span></b>.<span class="wa-t">11:30</span></div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>Browse products</div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>Talk to sales</div></div>
+        </div>
+      </div>
+    </div>
+    </div>
   </div></div>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{payment_reminder}</code></div><div class="body">
     <div class="example-head"><b>Payment reminder</b><small>Run daily from your scheduler</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "962791234567",
   "name": "Lina",
   "invoice_id": "INV-000098",
   "amount_due": "320.00",
   "days_overdue": 5
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{name}}">Lina</span>, a friendly reminder that invoice <b><span class="wa-v" title="{{invoice_id}}">INV-000098</span></b> has <b><span class="wa-v" title="{{amount_due}}">320.00</span></b> due and is <span class="wa-v" title="{{days_overdue}}">5</span> days overdue.<div class="wa-f">Ignore this if you already paid.</div><span class="wa-t">08:00</span></div><div class="wa-btn"><svg><use href="#wa-i-link"/></svg>Pay now</div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>I already paid</div></div>
+        </div>
+      </div>
+    </div>
+    </div>
   </div></div>
 
   <div class="endpoint"><div class="head"><span class="method post">POST</span><code>/api/v1/workflows/{appointment_reminder}</code></div><div class="body">
     <div class="example-head"><b>Appointment reminder</b><small>Booking and service businesses</small></div>
-    <div class="code"><pre><code>{
+    <div class="ex">
+    <div><div class="label">Request body</div><div class="code"><pre><code>{
   "phone_no": "971501234567",
   "name": "Omar",
   "service": "Car maintenance",
   "branch": "Dubai — Al Quoz",
   "appointment_at": "2026-12-02 10:30"
-}</code></pre></div>
+}</code></pre></div></div>
+    <div><div class="label">WhatsApp preview</div>
+      <div class="wa" role="img" aria-label="Preview of the WhatsApp message the customer receives">
+        <div class="wa-top"><span class="wa-av"><svg><use href="#wa-i-shop"/></svg></span><div><b>Your Business <svg><use href="#wa-i-ok"/></svg></b><small>Business account</small></div></div>
+        <div class="wa-chat"><span class="wa-day">Today</span>
+          <div class="wa-msg"><div class="wa-in">Hi <span class="wa-v" title="{{name}}">Omar</span>, this is a reminder of your <b><span class="wa-v" title="{{service}}">Car maintenance</span></b> appointment at <span class="wa-v" title="{{branch}}">Dubai — Al Quoz</span> on <span class="wa-v" title="{{appointment_at}}">2026-12-02 10:30</span>.<span class="wa-t">18:20</span></div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>Confirm</div><div class="wa-btn"><svg><use href="#wa-i-reply"/></svg>Reschedule</div><div class="wa-btn"><svg><use href="#wa-i-call"/></svg>Call branch</div></div>
+        </div>
+      </div>
+    </div>
+    </div>
   </div></div>
 </section>
 
