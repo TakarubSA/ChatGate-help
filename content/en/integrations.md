@@ -26,3 +26,17 @@ Under **Settings → API keys**, create keys for your own systems to use the Cha
 ## Webhooks
 
 Bots can call your systems with the **Webhook** and **HTTP request** nodes, and workflows give you a webhook link to start them from outside — see the [Webhooks API reference](/webhooks/). Every call in or out is listed under **Logs → API**, with sensitive data masked.
+
+
+## WhatsApp catalog
+
+Show your products, prices and stock inside WhatsApp, from your Salla store or your own products file or API. See [WhatsApp catalog](/en/whatsapp-catalog/).
+
+## Email
+
+Under **Integrations → Email**, choose how the **Send email** step of your bots and workflows sends mail:
+
+- **From my own address** — emails go through your mail server (SMTP), so customers see your address. Enter the server, port (587 with STARTTLS or 465 with SSL / TLS), username, password, sender address and name. Gmail and Outlook need an app password. Press **Check login**, then **Send test email**.
+- **Through ChatGate, replies come to me** — no setup. Emails show your business name and customers' replies reach the address you set.
+
+Turn it on to use it; until you do, emails go out from the ChatGate address. Limits protect your sender reputation (a daily total and a per-recipient hourly cap). **Recent emails** lists what was sent, to whom and whether it was sent, failed or stopped — message contents aren't stored. After a send, the step gives later steps `email_status`, `email_message_id`, `email_recipient`, `email_error` and `email_provider`; use its Error exit to handle a failed send.

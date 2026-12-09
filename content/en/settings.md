@@ -50,6 +50,7 @@ Turn it on to transcribe WhatsApp voice notes automatically and understand them 
 
 | Log | Shows |
 | --- | --- |
+| Messages | Messages sent and received, with delivery status |
 | Activity | Sign-ins, security and cross-workspace access |
 | Agent activity | Assigning, replying, closing and agents joining or leaving conversations |
 | Custom events | Events fired by the *Trigger event* node in bots |

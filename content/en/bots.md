@@ -49,3 +49,8 @@ When the bot reaches **Transfer to an agent** (or the customer asks for a person
 ## Advanced
 
 The **Script** node runs modern JavaScript on the conversation's attributes and returns new values — useful for formatting, calculations or reshaping API answers. Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> in the editor for suggestions.
+
+
+## Related
+
+[AI assistant](/en/ai-agent/) for free-form answers · [WhatsApp Flows](/en/whatsapp-flows/) for forms · [PDF documents](/en/pdf-documents/) for invoices and receipts · [WhatsApp catalog](/en/whatsapp-catalog/) for products.

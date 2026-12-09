@@ -28,3 +28,8 @@ Clicks are counted for website buttons that have **click tracking** on (set in t
 
 > [!NOTE]
 > Click tracking is part of some plans. Without it, website buttons work normally but clicks aren't counted.
+
+
+## Advice from your numbers
+
+**Response & training** turns these numbers into strengths, weaknesses and tips, and lets you teach the bot from missed questions. See [Response & training](/en/insights/).

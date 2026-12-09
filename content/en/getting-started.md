@@ -23,9 +23,10 @@ The menu on the side is grouped by what you're doing:
 | Group | What's inside |
 | --- | --- |
 | Overview | Today's numbers for the whole workspace |
-| Conversations | **Inbox**, **Contacts**, **Attributes** |
-| Growth | **Campaigns**, **Templates**, **Analytics**, **CTA buttons** |
-| Automation | **Bot Builder**, **Workflow Space**, **Integrations** |
+| Conversations | **Inbox**, **Contacts**, **Bookings**, **Attributes** |
+| Growth | **Campaigns**, **Templates**, **WhatsApp Flows** |
+| Automation | **Bot Builder**, **AI assistant**, **Workflow Space**, **Integrations** |
+| Reports | **Analytics**, **Response & training**, **CTA buttons** |
 | Workspace | **Team**, **Billing**, **Logs**, **Settings** |
 
 A small lock next to an item means your plan doesn't include it yet. Opening it explains what the plan offers and how to upgrade from **Billing**.
