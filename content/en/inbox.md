@@ -64,3 +64,7 @@ The file has a *Conversations* sheet (customer, number, status, agent, tags, tim
 
 > [!NOTE]
 > A date range keeps conversations that had a message in that period, and only the messages from it. A very large export is capped; the Notes sheet tells you when to narrow the period.
+
+## When the AI assistant is answering
+
+If the [AI assistant](/en/ai-agent/) is live, the chat shows it. Press **Take over from AI** to stop it in that conversation and reply yourself, then **Resume AI** to give the chat back.

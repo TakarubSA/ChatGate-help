@@ -98,3 +98,8 @@ From an approved template, **Send test** sends it to up to 5 numbers. Fill a val
 | The provider didn't answer in time | The template may still be created — wait a minute and press **Refresh from Meta** before trying again |
 
 More in [Troubleshooting](/en/troubleshooting/).
+
+
+## PDF templates
+
+Design invoices, receipts, quotations and certificates that bots and workflows fill in and send. See [PDF documents](/en/pdf-documents/).
