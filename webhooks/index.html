@@ -226,6 +226,7 @@ footer .sp{flex:1}
   <a href="#authentication">Authentication</a>
   <div class="group">API reference</div>
   <a href="#run-workflow"><span class="m method post">POST</span>/api/v1/workflows/{id}</a>
+  <a href="#upload-media"><span class="m method post">POST</span>/api/v1/media</a>
   <div class="group">Guides</div>
   <a href="#payload">Payload &amp; variables</a>
   <a href="#phone">Phone number format</a>
@@ -369,6 +370,53 @@ footer .sp{flex:1}
 }</code></pre></div></div>
       <div class="callout note"><strong>200 means the run happened — not that every step succeeded</strong><p>If a single node fails (for example a template that isn't approved yet, or an HTTP request that returns an error), the run is marked <b>Failed</b> but the call still returns <code>200</code>. Look the run up by its <code>execution_id</code> in the <a href="#runs">run log</a> to see which step failed.</p></div>
       <p>Errors before the run starts (wrong key, unknown workflow, not published, bad body) are listed in the <a href="#errors">error reference</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="upload-media">
+  <h2>Upload a file</h2>
+  <div class="endpoint">
+    <div class="head"><span class="method post">POST</span><code>/api/v1/media</code></div>
+    <div class="body">
+      <p>Uploads a file — for example a PDF invoice — to your workspace and returns its link. Use it when your system has to send a document or image with a workflow: upload the file first, then pass the returned link in the body of <a href="#run-workflow">Run a workflow</a> (for example as <code>file_url</code>) and use it as the media link in the template's header.</p>
+
+      <div class="label">Headers</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Header</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>Authorization</code><span class="req">required</span></td><td><code>Bearer YOUR_API_KEY</code> — your workspace API key, as in <a href="#authentication">Authentication</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>Don't set <code>Content-Type</code> yourself: your HTTP client adds <code>multipart/form-data</code> with the boundary.</p>
+
+      <div class="label">Request body</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody><tr><td><code>file</code><span class="req">required</span></td><td><code>file</code></td><td>The file to upload, sent as <code>form-data</code> (multipart). For example your PDF.</td></tr></tbody>
+      </table></div>
+      <div class="label">Example</div>
+      <div class="code"><pre><code>curl -X POST https://api.portal.chatgate.io/api/v1/media \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "file=@invoice.pdf"</code></pre></div>
+
+      <div class="label">Responses</div>
+      <div class="resp"><div class="st ok">200 <span>File uploaded</span></div><div class="code"><pre><code>{
+  "success": true,
+  "message": "File uploaded",
+  "data": {
+    "url": "file.pdf",
+    "compressed": false
+  }
+}</code></pre></div></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>data.url</code></td><td>The uploaded file's link. Use it wherever a workflow or template needs a media link.</td></tr>
+          <tr><td><code>data.compressed</code></td><td><code>true</code> if the file was compressed on upload (for example a large image), otherwise <code>false</code>.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout note"><strong>Keep the key on your server</strong><p>Upload from your backend only, like every other call. A <code>401</code> means the <code>Authorization</code> header is missing or the key is wrong or revoked.</p></div>
     </div>
   </div>
 </section>
