@@ -10,6 +10,8 @@ You design it in **WhatsApp Flows** and publish it straight to your WhatsApp num
 > [!NOTE]
 > You can design without a connection, but **saving to WhatsApp and publishing need a connected WhatsApp number**. See [Connect WhatsApp](/en/connect-whatsapp/).
 
+![The WhatsApp Flows list](/assets/img/en/flows.png)
+
 ## Create a flow
 
 1. **WhatsApp Flows → New flow** and choose a starting point: **Blank**, **Contact us**, **Quote request**, **Book an appointment** or **Satisfaction survey**. Every starter meets Meta's rules.
@@ -53,4 +55,4 @@ The **Endpoint & health** tab runs the same checks as Meta's flow builder, from 
 
 - In the [Bot Builder](/en/bots/), add the **WhatsApp form (Flow)** node and pick the flow. The answers become attributes you can use in the next steps.
 - Or create a [template](/en/templates/) with a **Flow** button.
-- [Bookings](/en/bookings/) uses a ready-made flow that only shows really free times.
+- [Scheduling](/en/scheduling/) uses a ready-made flow that only shows really free times.

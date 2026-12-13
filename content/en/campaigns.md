@@ -59,3 +59,8 @@ Open a campaign to see, per recipient and in total: sent, delivered, read, repli
 ## Costs and limits
 
 Each message counts against your plan's monthly allowance first. When it's used up, your plan either stops sending, uses your message credits, or bills the extra — see [Billing](/en/billing/). Meta also limits how many new customers a number can message per day; that limit grows as you send good-quality messages.
+
+
+## Guided tour
+
+The first time you open **Campaigns** a step-by-step tour shows how to send a campaign: create a template and get it approved, set up the campaign and choose the audience by uploading a sheet or typing numbers. It never creates a real campaign or template. Close it any time, and replay it from the tour button on the **Campaigns** and **Templates** pages.

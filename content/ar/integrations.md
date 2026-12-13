@@ -5,6 +5,8 @@ description: اربط متجر Salla وGoogle Sheets وأنظمتك الخاصة
 
 صفحة **التكاملات** تربط ChatGate بالأدوات التي تستخدمها، والمتاح منها يعتمد على باقتك.
 
+![صفحة التكاملات](/assets/img/ar/integrations.png)
+
 ## Salla
 
 اربط متجرك في Salla لتتمكن من:

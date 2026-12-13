@@ -27,8 +27,18 @@
       },
       "pages": [
         "inbox",
-        "contacts",
-        "bookings"
+        "contacts"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "ar": "التشغيل",
+        "en": "Operations"
+      },
+      "pages": [
+        "scheduling",
+        "tickets"
       ]
     },
     {

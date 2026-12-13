@@ -54,3 +54,13 @@ The **Script** node runs modern JavaScript on the conversation's attributes and 
 ## Related
 
 [AI assistant](/en/ai-agent/) for free-form answers · [WhatsApp Flows](/en/whatsapp-flows/) for forms · [PDF documents](/en/pdf-documents/) for invoices and receipts · [WhatsApp catalog](/en/whatsapp-catalog/) for products.
+
+
+## What's new in the builder
+
+- **Find text in a path:** use the search box to find words in the steps of the open path, step through the matches with <kbd>Enter</kbd> and <kbd>Shift</kbd>+<kbd>Enter</kbd>, and close it with <kbd>Esc</kbd>. The panel can be collapsed and the canvas is calmer to read; **Arrange** always starts from the Start step.
+- **Subscribe to campaign** (bots and workflows): add the customer to a campaign's audience — or take them out — so later campaign sends include or skip them. Choose **a campaign** (a scheduled or recurring one: the customer joins the contact list it sends to) or **a contact list**, then **Subscribe** or **Unsubscribe**. With no number given it applies to this customer; a workflow passes one. It sets `campaign.subscribed`, `campaign.name` and `campaign.list`. A campaign whose audience is a segment or typed numbers is reported, not guessed.
+- **Send the order form** and the Salla steps **WhatsApp cart → checkout link** and **Shipping companies** — see [WhatsApp catalog](/en/whatsapp-catalog/).
+- **Ticket steps** to create, find, update and comment on tickets — see [Tickets](/en/tickets/).
+- **Testing HTTP and Script steps:** the test shows a box for every attribute the request or code uses, so you can type example values; you then see what was sent and what the server replied. **Logs** shows a script step's values, the attributes it set, its `console.log` lines and errors. A Script can also return `{ name, value }` to set an attribute, and `{{commerce.cart}}` works as an item list. HTTP steps send `User-Agent: ChatGate/1.0` and `Accept: JSON` unless the step sets its own.
+- **Salla attributes** for HTTP steps: `{{salla.access_token}}` (always valid, renewed every 10 days) and the store's details.

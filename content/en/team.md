@@ -36,3 +36,8 @@ In **Settings → General**, set your working hours and holidays (closed dates t
 - Each person can turn on **two-factor authentication** in **Settings → Security**.
 - Workspace-wide rules (for example requiring 2FA) apply to the whole team.
 - **Settings → Audit Log** and **Logs** record who did what and when.
+
+
+## Several workspaces
+
+An account can have more than one workspace. When you sign in you **choose a workspace** from a page that shows each one's WhatsApp number, status and contacts, with an **account overview** across all of them; you can switch any time from the top bar. When inviting someone, choose which **workspaces** they can open; personal permissions apply in the workspace you set them in, and in the others they get their role's access level.

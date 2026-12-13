@@ -45,3 +45,19 @@ If your Meta account has more than one number, choose where the catalog appears.
 - **Overview** shows whether commerce is active, the connected catalog, the products Meta has and any rejected by Meta.
 - **Products** lists the catalog's products read from Meta (name, retailer ID, price, availability, review status). Edit products in Commerce Manager, then press **Refresh from Meta**.
 - **Settings → When a customer selects from the catalog** lets you choose the [bot](/en/bots/) path that starts right away, even mid-conversation: one for **a cart** (confirm the order, ask for the address, send a payment link) and one for **a question about a product** (answer about the product they tapped). Turn **selling in the chat** on for these paths to start. Without a cart path, submitted carts get no answer.
+
+
+## Salla as the source: only Salla's products
+
+With **Salla** as the source, the catalog keeps **only Salla's products**; anything else in it is removed once Meta has read the source. The catalog page shows a card with the source in use.
+
+## Turn a cart into a Salla order
+
+When a customer sends a cart from the catalog, a ready **Cart → order** flow can take it from there: it greets them with the cart, asks how they'll pay and get it, places the Salla order and sends the payment link (or the cash-on-delivery confirmation). Select it as the cart's path under **Settings → When a customer selects from the catalog**.
+
+- **Delivery address:** the customer shares a **location** — no typing. The flow uses the city from the location when Salla knows it, otherwise it asks; it also accepts a Saudi short address. Delivery only.
+- **Shipping:** the customer picks the shipping company from the store's live list.
+- **Payment:** the customer's answer picks *Card / mada / bank transfer link* or *cash on delivery*. The order waits for payment when it's a link, and the link is sent in the chat.
+- **Products with options** (sizes, colours) are matched to the right variant.
+
+You can also build it yourself in the [Bot Builder](/en/bots/) with the Salla steps **WhatsApp cart → checkout link** (turns the cart into a Salla order and gives you its checkout link) and **Shipping companies**.

@@ -5,6 +5,8 @@ description: See where your service is strong and where it needs work — with a
 
 **Response & training** (under **Reports → Insights**) turns your real numbers into advice. It tells you where you stand out, where to improve and what to do next. Pick a period at the top; each result is compared with the previous period.
 
+![The Response & training page](/assets/img/en/insights.png)
+
 ## Your score
 
 The top of the page gives an overall verdict — *Excellent*, *Good: a few points need attention*, or *Clear room to improve* — and counts the strengths, weaknesses and conversations behind it. Not enough data shows *Not enough data yet*.

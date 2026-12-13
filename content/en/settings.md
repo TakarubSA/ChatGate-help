@@ -57,3 +57,12 @@ Turn it on to transcribe WhatsApp voice notes automatically and understand them 
 | Retries | Campaign resend attempts, automatic or manual |
 | API | Every call through integrations, with sensitive data masked |
 | Admin actions | Plan changes, top-up approvals and other administrator actions on your account |
+
+
+## Retry failed API calls
+
+In **Logs → API calls**, a failed call can be **sent again**: **Retry** on one row, or **Retry all** (oldest first, a few at a time). Calls ChatGate sent out are sent again as they were; workflow calls that came from outside (your API or webhook link) run the workflow again with the same data. Failed WhatsApp messages are never resent from here, so customers never get a message twice. When a row can't be retried — an old entry with a masked key, an address that isn't public, or data too large to keep — it says why.
+
+## Delete the workspace
+
+**Settings → General → Delete workspace** sends a deletion request with your reason. ChatGate's team reviews it and nothing is deleted until a super admin approves; your workspace works as usual meanwhile, and you can cancel the request.

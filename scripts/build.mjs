@@ -67,6 +67,10 @@ function render(markdown, lang) {
         const kind = CALLOUTS[m[1]];
         return `<div class="callout callout-${kind}"><p class="callout-title">${CALLOUT_LABEL[lang][kind]}</p><p>${html.slice(m[0].length)}</div>\n`;
       },
+      image({ href, title, text }) {
+        const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        return `<img src="${esc(href)}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ''} loading="lazy" decoding="async" width="1440" height="900">`;
+      },
       table(token) {
         const head = token.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join('');
         const rows = token.rows.map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`).join('');
@@ -84,7 +88,7 @@ async function loadPages(lang) {
   for (const section of site.sections) {
     for (const slug of section.pages) {
       const file = path.join(root, 'content', lang, `${slug}.md`);
-      const src = await fs.readFile(file, 'utf8').catch(() => null);
+      const src = await fs.readFile(file, 'utf8').then((t) => t.replace(/\r\n/g, '\n'), () => null);
       if (!src) { console.warn(`missing: content/${lang}/${slug}.md`); continue; }
       const { meta, body } = parseFrontMatter(src);
       const { html, toc } = render(body, lang);

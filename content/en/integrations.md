@@ -5,6 +5,8 @@ description: Connect your Salla store, Google Sheets, your own systems through t
 
 **Integrations** connects ChatGate to the tools you already use. What's available depends on your plan.
 
+![The Integrations page](/assets/img/en/integrations.png)
+
 ## Salla
 
 Connect your Salla store to:

@@ -23,11 +23,14 @@ The menu on the side is grouped by what you're doing:
 | Group | What's inside |
 | --- | --- |
 | Overview | Today's numbers for the whole workspace |
-| Conversations | **Inbox**, **Contacts**, **Bookings**, **Attributes** |
-| Growth | **Campaigns**, **Templates**, **WhatsApp Flows** |
-| Automation | **Bot Builder**, **AI assistant**, **Workflow Space**, **Integrations** |
+| Conversations | **Inbox**, **Contacts**, **Attributes** |
+| Operations | **Scheduling**, **Tickets**, **Workflow Space** |
+| Marketing | **Campaigns**, **Templates**, **WhatsApp Flows** |
+| Automation | **Bot Builder**, **AI Assistant**, **Integrations** |
 | Reports | **Analytics**, **Response & training**, **CTA buttons** |
 | Workspace | **Team**, **Billing**, **Logs**, **Settings** |
+
+![The Overview page and the side menu](/assets/img/en/dashboard.png)
 
 A small lock next to an item means your plan doesn't include it yet. Opening it explains what the plan offers and how to upgrade from **Billing**.
 

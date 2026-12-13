@@ -68,3 +68,8 @@ The file has a *Conversations* sheet (customer, number, status, agent, tags, tim
 ## When the AI assistant is answering
 
 If the [AI assistant](/en/ai-agent/) is live, the chat shows it. Press **Take over from AI** to stop it in that conversation and reply yourself, then **Resume AI** to give the chat back.
+
+
+## Tickets in the contact details
+
+The contact's details panel has a **Tickets** section with their tickets (matched by phone), refreshed live when a ticket changes. See [Tickets](/en/tickets/).
