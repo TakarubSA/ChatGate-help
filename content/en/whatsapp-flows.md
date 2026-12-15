@@ -14,7 +14,7 @@ You design it in **WhatsApp Flows** and publish it straight to your WhatsApp num
 
 ## Create a flow
 
-1. **WhatsApp Flows → New flow** and choose a starting point: **Blank**, **Contact us**, **Quote request**, **Book an appointment** or **Satisfaction survey**. Every starter meets Meta's rules.
+1. **WhatsApp Flows → New flow** and choose a starting point: **Blank**, **Contact us**, **Quote request**, **Book an appointment** or **Satisfaction survey** or **Salla order** (products, then name, email, courier and payment — see [WhatsApp catalog](/en/whatsapp-catalog/)). Every starter meets Meta's rules.
 2. Give the form a name and a **purpose** (sign up, appointment booking, lead generation, contact us, customer support, survey…).
 3. Build the pages in the **Content** tab. Each page has a title, questions and a button. Customers move through the pages in order; the **last page's button sends every answer**.
 

@@ -24,13 +24,16 @@ The page has three tabs, and a settings button at the top.
 | --- | --- |
 | Overview | The numbers right now: new and open, in progress, waiting for the customer, escalated, past the deadline, unassigned, created today — and a chart of tickets created and resolved per day |
 | Tickets | The list: search by number, subject or customer; filters (status, priority, category, assignee, team, time, past deadline); **saved views** you can share with the team; choose columns; **Export CSV** |
-| Reports | Key figures for a period compared with the one before, and breakdowns by status, category, priority, team member, team and source |
+| Reports | Key figures for a period compared with the one before, breakdowns by status, category, priority, team member, team and source — and **open tickets by age**, **when tickets arrive** (hour of day) and **satisfaction by agent** |
 
 ### Create and work on a ticket
 
 - **New ticket** — a subject, details, category, priority and the customer's name and phone (with the country code, so the customer can ask about it on WhatsApp). Leave the assignee empty to assign automatically.
 - Open a ticket to see its **request**, **handling** (status, priority, category, assignee, team), the **customer** and their other tickets, **details**, the **conversation**, **files** and the **history** of every change.
-- **Reply to customer** (they see it) or add an **internal note** (your team only). A WhatsApp message goes out only if you switched that message on.
+- **Reply to customer** (they see it) or add an **internal note** (your team only). Tick **Also send on WhatsApp** to send the reply in the customer's chat; the ticket shows whether their **24-hour reply window** is open. When it's closed, send an approved template from the inbox — the reply is then saved on the ticket only. Use **Saved replies** to insert a ready answer, **Mention** a teammate with @, or press **Suggest a reply with AI**.
+- **Tags** and **followers:** add tags to group tickets (and filter by them), and press **Follow** on a ticket to be told when it changes.
+- **Resolving by hand** asks for a **resolution note** — what was done. It's saved on the ticket as an internal note.
+- **Copy the customer tracking link** to give the customer a page where they can follow their ticket.
 - Use the **actions** you defined (such as *Resolve* or *Escalate*), **merge** duplicate tickets into one, or **delete** a ticket — it leaves the list and reports but its history is kept.
 - Select several tickets to **assign**, **change status** or **change priority** at once. Tickets that can't move under your status rules are skipped and listed.
 
@@ -47,7 +50,9 @@ Under **Tickets → settings**:
 | Actions | One-click steps such as *Resolve*, with the status they move to, a notice to send and a team to hand over to |
 | Teams | Groups that receive tickets. Members see only their team's tickets unless they can see everything |
 | Deadlines | How long the team has to **reply** and to **solve**, with a warning and an automatic **escalation**. The most specific rule wins: priority + category, then priority, then category |
-| Notifications | Which events send a message, to whom and through which channel. **Everything starts switched off** |
+| Notifications | Which events send a message, to whom and through which channel. **Everything starts switched off**; **Turn on recommended** switches on a sensible set at once. One event alerts everyone who can assign tickets when a ticket arrives with nobody assigned |
+| Automation | **Raise the priority on certain words** (a new ticket that mentions, say, *complaint* or *urgent* starts at the priority you pick, never lower) and **Close unanswered tickets** (tickets waiting for the customer are closed after N days; empty means never) |
+| Saved replies | Short answers agents insert into a reply with one click |
 
 ## Use tickets in bots and workflows
 
@@ -67,4 +72,4 @@ The steps give you variables such as the ticket number, status, priority, catego
 
 ## Customers and tickets
 
-A customer can ask for a ticket number on WhatsApp and see its status — but only for tickets opened from **their own number**. In the [Inbox](/en/inbox/), the contact's details show their tickets (matched by phone), and they refresh live when a ticket changes.
+Tickets that a bot creates are tied to the customer's inbox conversation, and the **Tickets** item in the menu shows a badge for unassigned and open tickets. A customer can ask for a ticket number on WhatsApp and see its status — but only for tickets opened from **their own number**. In the [Inbox](/en/inbox/), the contact's details show their tickets (matched by phone), and they refresh live when a ticket changes.

@@ -49,15 +49,39 @@ If your Meta account has more than one number, choose where the catalog appears.
 
 ## Salla as the source: only Salla's products
 
-With **Salla** as the source, the catalog keeps **only Salla's products**; anything else in it is removed once Meta has read the source. The catalog page shows a card with the source in use.
+With **Salla** as the source, the catalog keeps **only Salla's products**. The catalog page has an **Only your Salla products** card that counts what's in the catalog, how many are from Salla and how many are from elsewhere. If a product isn't from your Salla store, customers can still order it and Salla will reject that order — press **Remove** to take those products out (your Salla products stay). This also happens by itself a few minutes after every sync; right after switching, the card fills in once Meta has loaded your products.
 
 ## Turn a cart into a Salla order
 
-When a customer sends a cart from the catalog, a ready **Cart → order** flow can take it from there: it greets them with the cart, asks how they'll pay and get it, places the Salla order and sends the payment link (or the cash-on-delivery confirmation). Select it as the cart's path under **Settings → When a customer selects from the catalog**.
+When a customer sends a cart from the catalog, a ready Salla flow takes it from there. Add one to your bot from the ready Salla flows in the [Bot Builder](/en/bots/) (adding it again updates your bot's copy in place), then select it as the cart's path under **Settings → When a customer selects from the catalog**.
 
-- **Delivery address:** the customer shares a **location** — no typing. The flow uses the city from the location when Salla knows it, otherwise it asks; it also accepts a Saudi short address. Delivery only.
-- **Shipping:** the customer picks the shipping company from the store's live list.
-- **Payment:** the customer's answer picks *Card / mada / bank transfer link* or *cash on delivery*. The order waits for payment when it's a link, and the link is sent in the chat.
+| Ready flow | What it does |
+| --- | --- |
+| **Cart → Salla checkout link** | The simplest: one checkout link with the cart's products, with as few questions as Salla allows. Salla's checkout opens with the customer's **name, phone and email already filled in** (Saudi mobile numbers only; with no email a placeholder is used) |
+| **Cart → order** | The full order in the chat: it greets the customer with the cart, finds them in Salla **by their number** (or registers them), takes the address, picks the courier, checks a coupon, places the order and sends the payment link or the cash-on-delivery confirmation |
+| **Order form (WhatsApp Flow)** | Uses the **Salla order** [WhatsApp Flow](/en/whatsapp-flows/) starter: a form with the products, then name, email, courier and payment. The bot sends it, asks the location and places the order |
+
+How the full order works:
+
+- **Address:** one question — the customer shares a **location pin** or types their **Saudi National Short Address** (like RHMA3184). The city, district, street and postal code are read from it, and the address is **saved on the customer** for next time. Delivery only. To turn a short address into a full one, save a Saudi Post National Address API key in the step.
+- **Courier:** the customer picks from the store's live shipping companies, or you set **rules by city** (the first match wins, with a cash-on-delivery fee per rule).
+- **Coupon:** a code the customer types is checked in the store (exists, active, in date).
+- **Payment:** the customer's answer picks *Card / mada / bank transfer link* or *cash on delivery*. With a link, the order waits for payment and the link is sent in the chat.
 - **Products with options** (sizes, colours) are matched to the right variant.
 
-You can also build it yourself in the [Bot Builder](/en/bots/) with the Salla steps **WhatsApp cart → checkout link** (turns the cart into a Salla order and gives you its checkout link) and **Shipping companies**.
+You can also use these Salla steps yourself in the [Bot Builder](/en/bots/):
+
+| Step | What it does |
+| --- | --- |
+| Find the customer by phone / Register the customer | Looks up the store's customer by WhatsApp number, or creates one (first and last name, number, email) |
+| Address from location or short address | Reads the address parts from a shared location or a National Short Address |
+| Use the saved address | Puts the customer's saved address back into the order |
+| Courier by city | Picks the courier, its name and the COD fee by city rules |
+| Shipping companies | Lists the store's shipping companies so the customer can pick one |
+| Check a coupon | Checks a coupon code and sets `coupon_code` |
+| Cart → checkout link | Makes a guest cart in the store with the cart's products and returns Salla's checkout link in `salla.checkout.url` |
+| Cart → the customer's own Salla cart | Sends a link that adds the products to the customer's **own** Salla cart in their browser; what's already there stays |
+| Store products (public list) | Lists the store's available products (up to 20) — only the store ID is needed, no connected store |
+
+> [!NOTE]
+> To use checkout links with a store that isn't connected, set the **Salla store ID** under **Settings → When a customer selects from the catalog**. It is the number in the store's site address.

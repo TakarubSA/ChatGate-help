@@ -32,6 +32,14 @@ The menu on the side is grouped by what you're doing:
 
 ![The Overview page and the side menu](/assets/img/en/dashboard.png)
 
+**Overview** is your start page. From top to bottom:
+
+- **An alert line** — *All good* when nothing needs you, or one line about what to fix first.
+- **Balance and plan** — your plan and the balance of each message category, with a **Top up** button.
+- **Quick actions** — shortcuts such as **Inbox** and **New template**.
+- **Today's activity** — one large figure for messages received, beside new conversations, messages sent (delivered, failed, pending), average first response and open conversations, compared with yesterday.
+- Below it, contacts and automation figures side by side, and a simple chart.
+
 A small lock next to an item means your plan doesn't include it yet. Opening it explains what the plan offers and how to upgrade from **Billing**.
 
 On a phone, the bottom bar holds the four pages you use most; everything else is under **More**.

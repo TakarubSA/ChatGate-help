@@ -17,6 +17,8 @@ Connect your Salla store to:
 
 To connect, follow the steps on the Salla card. When asked, register the webhook URL shown there in your Salla Partner dashboard with the same secret.
 
+On the Salla page, the store's access key shows by its **last 4 characters**, with its expiry and last renewal. **Renew key** renews a key Salla refuses before it expires. If Salla still refuses, remove the ChatGate app from the Salla store and install it again.
+
 ## Google Sheets
 
 Read from and write to a Google Sheet from bots and workflows — for example, save a lead's answers as a new row, or look up an order status.
